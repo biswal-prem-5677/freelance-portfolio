@@ -1,0 +1,112 @@
+[
+{
+"t": "Custom AI Agents & Chatbots",
+"p": "<b>Answers from your own content.</b> Support bots, internal helpdesks and multi-agent workflows that handle repeat questions and hand over to a person when it matters.",
+"s": "Custom AI Agents & Chatbots"
+},
+{
+"t": "Voice AI Agents",
+"p": "<b>Your customers, in their language.</b> Voice agents for Hindi, Odia, Hinglish, Bengali and English that book appointments, escalate calls and log every conversation.",
+"s": "Voice AI Agents"
+},
+{
+"t": "RAG & GraphRAG Assistants",
+"p": "<b>Cited answers, no guessing.</b> Q&amp;A over your private documents or knowledge graph that shows its sources and says so when the answer is not there.",
+"s": "RAG & GraphRAG Assistants"
+},
+{
+"t": "LLM & API Integration",
+"p": "<b>AI inside your product.</b> Language, speech and vision APIs plus vector databases, wired into your app or SaaS with structured outputs and guardrails.",
+"s": "LLM & API Integration"
+},
+{
+"t": "Workflow & Content Automation",
+"p": "<b>Repetitive work, handed off.</b> Document and PDF parsing, summaries, content repurposing and lead generation, connected through n8n, Make or Zapier.",
+"s": "Workflow & Content Automation"
+},
+{
+"t": "Document AI & OCR",
+"p": "<b>Paper in, clean data out.</b> Pull fields from invoices, forms and scanned PDFs into structured records your team can check, search and export.",
+"s": "Document AI & OCR"
+},
+{
+"t": "NLP & Text Analytics",
+"p": "<b>Find the signal in text.</b> Classify messages, track sentiment, detect intent and extract entities, including multilingual and Hinglish text.",
+"s": "NLP & Text Analytics"
+},
+{
+"t": "Predictive & Computer Vision Models",
+"p": "<b>Models that predict and recognise.</b> Forecasting, recommendation and image or object recognition, trained, tested honestly and deployed.",
+"s": "Predictive & Computer Vision Models"
+},
+{
+"t": "Prompt Engineering & LLM Evaluation",
+"p": "<b>Know how good your AI really is.</b> Prompt design with structured outputs, plus a test set that scores answer quality and shows where it fails.",
+"s": "Prompt Engineering & LLM Evaluation"
+},
+{
+"t": "ML Audit & Leakage Check",
+"p": "<b>A second opinion on your model.</b> A review of your model or paper for target leakage, inflated metrics and unstable explanations, with clear fixes.",
+"s": "ML Audit & Leakage Check"
+},
+{
+"t": "AI Tool-Stack Audit & Dataset Annotation",
+"p": "<b>Spend less, label better.</b> Trim the AI tools and subscriptions you pay for, and get properly labelled datasets ready for training.",
+"s": "AI Tool-Stack Audit & Dataset Annotation"
+},
+{
+"t": "AI MVP & Rapid Prototyping",
+"p": "<b>From idea to something users can try.</b> A working Streamlit or web prototype in front of real users quickly, so you learn before committing to a full build.",
+"s": "AI MVP & Rapid Prototyping"
+},
+{
+"t": "APIs, MLOps & Deployment",
+"p": "<b>Out of the notebook, into production.</b> FastAPI or Node.js backends, Docker, PostgreSQL, Redis, Neo4j, SQLite and Firebase Auth, so your model runs for real users.",
+"s": "APIs, MLOps & Deployment"
+},
+{
+"t": "Legacy-System Integration",
+"p": "<b>AI that fits what you already run.</b> Custom engineering that connects AI features to your existing systems and databases without breaking what works today.",
+"s": "Legacy-System Integration"
+},
+{
+"t": "Smart Contract & dApp Prototyping",
+"p": "<b>Contracts you can trust, tested.</b> Solidity smart contracts backed by thorough test suites, such as an escrow dApp for freelancers.",
+"s": "Smart Contract & dApp Prototyping"
+},
+{
+"t": "BI Dashboards & Reporting",
+"p": "<b>Numbers your team can read at a glance.</b> Interactive Power BI, Tableau or Looker Studio dashboards, Streamlit apps and automated KPI reports.",
+"s": "BI Dashboards & Reporting"
+},
+{
+"t": "Excel & Google Sheets Automation",
+"p": "<b>Spreadsheets that do the work.</b> Clean models, formulas, macros and Python scripts that remove repetitive manual steps.",
+"s": "Excel & Google Sheets Automation"
+},
+{
+"t": "Data Cleaning & Pipeline Prep",
+"p": "<b>Messy data, made reliable.</b> Clean spreadsheets and databases, write SQL and prepare structured datasets for reporting or machine learning.",
+"s": "Data Cleaning & Pipeline Prep"
+},
+{
+"t": "Web Scraping & Data Collection",
+"p": "<b>Public web data, tidied up.</b> Reliable scrapers and API pulls that turn it into usable datasets, within each site's terms.",
+"s": "Web Scraping & Data Collection"
+},
+{
+"t": "Marketing, Sales & Operations Analytics",
+"p": "<b>See what drives results.</b> Funnel conversion, churn, campaign ROI, inventory and supply-chain metrics in one clear view.",
+"s": "Marketing, Sales & Operations Analytics"
+},
+{
+"t": "Ad-Hoc Data Consulting",
+"p": "<b>One-off answers, fast.</b> Trend analyses, A/B test evaluations and pricing or demand studies for startups and local businesses.",
+"s": "Ad-Hoc Data Consulting"
+},
+{
+"t": "Analytics-as-a-Service",
+"p": "<b>A monthly rhythm of insight.</b> Recurring reporting paired with ML-driven forecasts for demand, revenue or churn.",
+"s": "Analytics-as-a-Service"
+}
+]

@@ -1,0 +1,47 @@
+<section class="x-sec x-work" id="work" data-world="1" data-dim=".4">
+<div class="wrap">
+<header class="x-head"><p class="x-eyebrow" data-r><b>05</b> Selected work</p><h2 data-split>Four builds, <em>with the numbers</em></h2><p class="x-lede" data-r>Each panel shows what I built and how it was measured. The animations are illustrations of the idea, not live data.</p></header>
+</div>
+<div class="wrap x-stack" id="stack">
+<article class="x-case" style="--i:0"><div class="x-case-card card gl"><div class="x-case-l">
+<div class="x-case-top"><span class="x-no">01</span><span class="tag">Flagship</span></div>
+<h3>Secure GraphRAG Threat-Intelligence System</h3>
+<ul class="pts"><li>Multi-hop retrieval over MITRE ATT&amp;CK (1,827 nodes, 20,957 edges) with claim-level grounding and refusal.</li><li>On 140 held-out tasks it reached 68.7% Recall@K, against 8.5% for BM25 and 2.3% for dense RAG. On 3-hop queries it scored 60.8% where both baselines scored 0%.</li></ul>
+<dl class="figs"><div><dt>Recall@K</dt><dd>68.7%</dd></div><div><dt>3-hop queries</dt><dd>60.8%</dd></div><div><dt>Refusal F1</dt><dd>0.93</dd></div><div><dt>P95 latency</dt><dd>262.6 ms</dd></div></dl>
+<ul class="pills sm"><li class="pill">Python</li><li class="pill">FastAPI</li><li class="pill">Neo4j</li><li class="pill">PostgreSQL</li><li class="pill">Redis</li><li class="pill">Docker</li></ul>
+<div class="x-case-cta"><button class="btn primary" type="button" data-open-form data-service="RAG &amp; GraphRAG Assistants">Build something like this</button><a class="btn" href="https://github.com/biswal-prem-5677" target="_blank" rel="noopener">See my GitHub</a></div>
+</div><div class="x-case-r"><div class="x-viz"><canvas data-viz="graph" aria-hidden="true"></canvas><span class="x-viz-cap">Illustration: a question walks the graph hop by hop</span></div><!--@@ARCH@@--></div></div></article>
+<article class="x-case" style="--i:1"><div class="x-case-card card gl"><div class="x-case-l">
+<div class="x-case-top"><span class="x-no">02</span><span class="tag">Voice agent</span></div>
+<h3>Vani (VaniVoice AI)</h3>
+<ul class="pts"><li>Multi-tenant customer-support voice agent serving multiple companies in 5 languages, with role-based admin and consent-enforced call logging.</li><li>Collision-safe bookings, an emergency fast-path and SSRF-guarded webhooks. Built after a Hinglish intent classifier study comparing TF-IDF with XLM-RoBERTa.</li></ul>
+<dl class="figs"><div><dt>Languages</dt><dd>5</dd></div><div><dt>Architecture</dt><dd>Multi-tenant</dd></div></dl>
+<ul class="pills sm"><li class="pill">TypeScript</li><li class="pill">Node.js</li><li class="pill">Gemini API</li><li class="pill">SQLite</li><li class="pill">Firebase Auth</li></ul>
+<div class="x-case-cta"><button class="btn primary" type="button" data-open-form data-service="Voice AI Agents">Build something like this</button></div>
+</div><div class="x-case-r"><div class="x-viz"><canvas data-viz="voice" aria-hidden="true"></canvas><span class="x-viz-cap">Illustration: one agent, five languages</span></div></div></div></article>
+<article class="x-case" style="--i:2"><div class="x-case-card card gl"><div class="x-case-l">
+<div class="x-case-top"><span class="x-no">03</span><span class="tag">Computer vision</span></div>
+<h3>Offline Vision RAG</h3>
+<ul class="pts"><li>Trained a 2.04M-parameter CNN from scratch on CIFAR-100 (about 59% test accuracy) to produce 256-d embeddings, searched with FAISS cosine similarity. It runs fully offline.</li><li>Benchmarked against ResNet-18/50, DINOv2 and CLIP: Recall@1 of 59.9% against 72.9% for ResNet-18 and 76.4% for DINOv2.</li></ul>
+<dl class="figs"><div><dt>CNN parameters</dt><dd>2.04M</dd></div><div><dt>Embedding size</dt><dd>256-d</dd></div></dl>
+<ul class="pills sm"><li class="pill">PyTorch</li><li class="pill">FAISS</li><li class="pill">Sentence-Transformers</li><li class="pill">TinyLlama-1.1B</li><li class="pill">Streamlit</li></ul>
+<div class="x-case-cta"><button class="btn primary" type="button" data-open-form data-service="Predictive &amp; Computer Vision Models">Build something like this</button></div>
+</div><div class="x-case-r"><div class="x-viz"><canvas data-viz="vision" aria-hidden="true"></canvas><span class="x-viz-cap">Illustration: nearest neighbours in embedding space</span></div></div></div></article>
+<article class="x-case" style="--i:3"><div class="x-case-card card gl"><div class="x-case-l">
+<div class="x-case-top"><span class="x-no">04</span><span class="tag">Internship project</span></div>
+<h3>Unsupervised Video Anomaly Detection</h3>
+<ul class="pts"><li>Learns what normal activity looks like and flags deviations in video, without needing labelled anomalies.</li></ul>
+<dl class="figs"><div><dt>Training signal</dt><dd>Unlabelled</dd></div><div><dt>Model</dt><dd>3D autoencoder</dd></div></dl>
+<ul class="pills sm"><li class="pill">Deep learning</li><li class="pill">Masked 3D convolutional autoencoder</li></ul>
+<div class="x-case-cta"><button class="btn primary" type="button" data-open-form data-service="Predictive &amp; Computer Vision Models">Build something like this</button></div>
+</div><div class="x-case-r"><div class="x-viz"><canvas data-viz="video" aria-hidden="true"></canvas><span class="x-viz-cap">Illustration: reconstruction error spikes on unusual frames</span></div></div></div></article>
+</div>
+<div class="wrap x-more-wrap">
+<div class="x-more-h"><h3>More builds</h3><div class="x-more-b"><button type="button" class="x-arrow" id="more-prev" aria-label="Scroll builds left"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><button type="button" class="x-arrow" id="more-next" aria-label="Scroll builds right"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button></div></div>
+<div class="x-more" id="more" tabindex="0" aria-label="More builds, scrollable" data-cursor="Drag">
+<div class="card gl"><h3>ExamAgent</h3><p>Random Forest grader, cross-validated MAE 0.657.</p></div>
+<div class="card gl"><h3>VisionX</h3><p>Edge-first YOLO platform, prototype.</p></div>
+<div class="card gl"><h3>Tiger-Eye</h3><p>Brain-MRI figure curation.</p></div>
+<div class="card gl"><h3>FreelancerEscrow</h3><p>Solidity dApp with 76 tests.</p></div>
+<a class="card gl x-more-gh" href="https://github.com/biswal-prem-5677" target="_blank" rel="noopener"><h3>Source code</h3><p>Source code for the main projects is on my GitHub profile.</p><span>Open GitHub ↗</span></a>
+</div></div></section>
