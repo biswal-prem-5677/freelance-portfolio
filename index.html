@@ -1238,6 +1238,32 @@ html.js .card[data-r].in{transition:opacity .9s var(--ease),transform .5s var(--
 /* phones: keep the step card and altitude bar clear of the floating "Start a project" button */
 @media (max-width:760px){.x-climb-ui{padding-bottom:88px}}
 
+/* ===== device pass ===== */
+/* reading floor: no label under 11px, 11.5px on touch and narrow screens */
+.x-viz-cap,.x-lab,.x-camp .x-camp-k,.x-dots-l,.pill-acc,.x-alt,.x-g,.x-scroll,.tag,.figs dt,.x-tab sup,.x-them span,.x-me span,.x-rail a span{font-size:11px}
+@media (max-width:900px),(pointer:coarse){.x-viz-cap,.x-lab,.x-camp .x-camp-k,.x-dots-l,.pill-acc,.x-alt,.x-g,.x-scroll,.tag,.figs dt,.x-tab sup,.x-them span,.x-me span{font-size:11.5px}}
+/* comfortable tap areas without changing how things look */
+.dots button{position:relative}
+.dots button::after{content:"";position:absolute;inset:-7px}
+@media (pointer:coarse){.dots button{width:30px;height:30px}}
+.x-rail a::after{content:"";position:absolute;inset:-13px}
+/* hero: copy sits above the vine, vine fades out downward and shrinks on short or mid-size screens */
+.x-hero .x-hero-in{position:relative;z-index:2}
+.x-hero .bough-cv{-webkit-mask-image:linear-gradient(180deg,#000 0,#000 55%,transparent 100%);mask-image:linear-gradient(180deg,#000 0,#000 55%,transparent 100%)}
+@media (max-height:520px){.x-hero .bough-cv{width:min(250px,34vw)}}
+@media (min-width:561px) and (max-width:1000px) and (min-height:521px){.x-hero .bough-cv{width:min(380px,56vw)}}
+.x-hero .x-sub{color:#E8D5CF}
+/* the floating button gets compact on short landscape screens */
+@media (max-height:520px){.btn.primary.float-cta{padding:9px 16px;min-height:0;height:auto;line-height:1.2;font-size:.8rem;bottom:calc(10px + env(safe-area-inset-bottom,0px));right:calc(10px + env(safe-area-inset-right,0px))}}
+/* big monitors: everything built in rem grows gently with the screen (about +12% at 1080p, +29% at 1440p) */
+@media (min-width:1700px) and (min-height:900px){html{font-size:clamp(16px,calc(16px + (min(100vw * .5625,100vh) - 810px) * .0075),22px)}}
+/* statement: words that are not lit yet stay readable */
+.x-fill .w{color:rgba(255,243,234,.26)}
+.x-base{font-size:11px}
+@media (max-width:900px),(pointer:coarse){.x-base{font-size:11.5px}}
+/* long pills (e.g. tool lists inside the speed tiers) wrap instead of pushing the page wider on 320px phones */
+.tier .pill,.tier .pills .pill{white-space:normal;max-width:100%;line-height:1.3;border-radius:16px}
+
 </style>
 </head>
 <body>
@@ -1985,6 +2011,12 @@ html.js .card[data-r].in{transition:opacity .9s var(--ease),transform .5s var(--
       fcta.classList.toggle('hide', any);
     }, { threshold: 0.2 });
     zones.forEach(function (z) { if (z) zio.observe(z); });
+    var hc = document.querySelector('.x-cta');
+    if (hc) new IntersectionObserver(function (en) {
+      en.forEach(function (e) { seen.hero = e.isIntersecting; });
+      var any = false, k; for (k in seen) if (seen[k]) any = true;
+      fcta.classList.toggle('hide', any);
+    }, { threshold: 0 }).observe(hc);
   }
 
   /* Fallen leaves land in a heap when the page foot comes into view */
@@ -3005,7 +3037,7 @@ sel.d=new Date(Date.UTC(ty,tm,td));draw();times();
   var PB = W.PB = W.PB || {};
   if (!cv) return;
   var mobile = W.matchMedia('(max-width:820px)').matches || W.matchMedia('(pointer:coarse)').matches;
-  var MAXN = mobile ? 6500 : 15000, draw = MAXN, DPR = Math.min(W.devicePixelRatio || 1, mobile ? 1.5 : 1.75);
+  var MAXN = mobile ? 6500 : 15000, draw = MAXN, DPR = Math.min(W.devicePixelRatio || 1, mobile ? 1.5 : 1.75), dimK = 1;
   var gl = null, prog = null, loc = {}, bufs = [], sbuf = null, asp = 1, vw = 1, vh = 1, running = false, started = false, calm = false, lost = false, t0 = performance.now(), raf = 0;
   var anchors = [], mouse = { x: 0, y: 0, s: 0, tx: 0, ty: 0, last: 0 }, pulse = { x: 0, y: 0, t: -9 }, intro = 0, introT0 = 0;
   var ROT = [0, 1, 1, 0, 1, 0];
@@ -3147,7 +3179,7 @@ sel.d=new Date(Date.UTC(ty,tm,td));draw();times();
     else { moonC.x = vww < 900 ? 0.55 : 0.5; moonC.y = vww < 900 ? 0.62 : 0.3; moonC.r = vww < 900 ? 0.26 : 0.34; }
   }
   function resize(force) {
-    if (!gl) return; vw = W.innerWidth; vh = W.innerHeight;
+    if (!gl) return; vw = W.innerWidth; vh = W.innerHeight; dimK = vw < 760 ? 0.8 : 1;
     var dpr = DPR, w = Math.round(vw * dpr), h = Math.round(vh * dpr);
     if (cv.width !== w || cv.height !== h) { cv.width = w; cv.height = h; }
     gl.viewport(0, 0, w, h); var na = vw / vh; var changed = Math.abs(na - asp) > 0.001 || force; asp = na;
@@ -3176,14 +3208,18 @@ sel.d=new Date(Date.UTC(ty,tm,td));draw();times();
     if (!gl || lost) return;
     var t = (now - t0) / 1000, st = state(), sp = PB.sp || 0;
     var dt = now - lastT; lastT = now;
-    if (running && dt > 0 && dt < 250) { ema += (dt - ema) * 0.06; frames++; if (frames > 120 && ema > 26 && draw > MAXN * 0.36) { draw = Math.floor(draw * 0.72); frames = 60; ema = 16; } }
+    if (running && dt > 0 && dt < 250) { ema += (dt - ema) * 0.06; frames++; if (frames > 120 && ema > 26) {
+      if (draw > MAXN * 0.36) { draw = Math.floor(draw * 0.72); frames = 60; ema = 16; }
+      else if (DPR > 1) { DPR = 1; frames = 60; ema = 16; setTimeout(function () { resize(true); }, 0); }
+      else if (ema > 40 && !calm) { ema = 16; setTimeout(function () { H.classList.add('calm'); PB.world.calm(true); }, 0); }
+    } }
     if (started) { intro = Math.min(1, (now - introT0) / 2600); }
     var m = mouse, idle = (now - m.last) > 1400; m.s += ((idle ? 0 : 1) - m.s) * 0.08; m.x += (m.tx - m.x) * 0.25; m.y += (m.ty - m.y) * 0.25;
     var pa = Math.max(0, (now - pulse.t) / 1000);
     gl.clear(gl.COLOR_BUFFER_BIT);
     gl.uniform1f(loc.uA, st.a); gl.uniform1f(loc.uB, st.b); gl.uniform1f(loc.uF, st.f); gl.uniform1f(loc.uT, calm ? 0 : t); gl.uniform1f(loc.uAsp, asp); gl.uniform1f(loc.uDpr, DPR);
     gl.uniform1f(loc.uV, calm ? 0 : Math.min(1.4, Math.abs(PB.v || 0) / 40)); gl.uniform1f(loc.uRa, ROT[st.a]); gl.uniform1f(loc.uRb, ROT[st.b]);
-    gl.uniform1f(loc.uI, started ? intro : (PB.reduce ? 1 : 0)); gl.uniform1f(loc.uSc, sp); gl.uniform1f(loc.uDim, st.dim);
+    gl.uniform1f(loc.uI, started ? intro : (PB.reduce ? 1 : 0)); gl.uniform1f(loc.uSc, sp); gl.uniform1f(loc.uDim, st.dim * dimK);
     gl.uniform2f(loc.uM, m.x, m.y); gl.uniform1f(loc.uMS, calm ? 0 : m.s); gl.uniform3f(loc.uP, pulse.x, pulse.y, pa < 1.6 ? pa : 9);
     gl.drawArrays(gl.POINTS, 0, draw);
   }
@@ -3353,7 +3389,8 @@ sel.d=new Date(Date.UTC(ty,tm,td));draw();times();
       /* camp labels: pick a spot (side + height) that clears every marker and every label already placed, so nothing collides on narrow screens */
       var qs = ts.map(function (t) { return PB.world.route(t); });
       var busy = qs.map(function (q) { return [q.x - 10, q.y - 10, q.x + 10, q.y + 10]; });
-      var lbl = [];
+      var lbl = [], hd = $$('.x-climb-head', sec)[0];
+      if (hd) { var sr = svg.getBoundingClientRect(), hr = hd.getBoundingClientRect(); busy.push([hr.left - sr.left - 6, hr.top - sr.top - 4, hr.right - sr.left + 6, hr.bottom - sr.top + 8]); }
       flags = ts.map(function (t, k) {
         var q = qs[k], g2 = el('g', { 'class': 'cm', transform: 'translate(' + q.x.toFixed(1) + ' ' + q.y.toFixed(1) + ')' }, svg);
         el('circle', { r: 6 }, g2);

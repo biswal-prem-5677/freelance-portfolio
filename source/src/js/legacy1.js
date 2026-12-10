@@ -136,6 +136,12 @@
       fcta.classList.toggle('hide', any);
     }, { threshold: 0.2 });
     zones.forEach(function (z) { if (z) zio.observe(z); });
+    var hc = document.querySelector('.x-cta');
+    if (hc) new IntersectionObserver(function (en) {
+      en.forEach(function (e) { seen.hero = e.isIntersecting; });
+      var any = false, k; for (k in seen) if (seen[k]) any = true;
+      fcta.classList.toggle('hide', any);
+    }, { threshold: 0 }).observe(hc);
   }
 
   /* Fallen leaves land in a heap when the page foot comes into view */

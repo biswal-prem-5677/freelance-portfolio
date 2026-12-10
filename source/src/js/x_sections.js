@@ -125,7 +125,8 @@
       /* camp labels: pick a spot (side + height) that clears every marker and every label already placed, so nothing collides on narrow screens */
       var qs = ts.map(function (t) { return PB.world.route(t); });
       var busy = qs.map(function (q) { return [q.x - 10, q.y - 10, q.x + 10, q.y + 10]; });
-      var lbl = [];
+      var lbl = [], hd = $$('.x-climb-head', sec)[0];
+      if (hd) { var sr = svg.getBoundingClientRect(), hr = hd.getBoundingClientRect(); busy.push([hr.left - sr.left - 6, hr.top - sr.top - 4, hr.right - sr.left + 6, hr.bottom - sr.top + 8]); }
       flags = ts.map(function (t, k) {
         var q = qs[k], g2 = el('g', { 'class': 'cm', transform: 'translate(' + q.x.toFixed(1) + ' ' + q.y.toFixed(1) + ')' }, svg);
         el('circle', { r: 6 }, g2);

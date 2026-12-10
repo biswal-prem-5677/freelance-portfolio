@@ -271,3 +271,29 @@ html.js .card[data-r].in{transition:opacity .9s var(--ease),transform .5s var(--
 
 /* phones: keep the step card and altitude bar clear of the floating "Start a project" button */
 @media (max-width:760px){.x-climb-ui{padding-bottom:88px}}
+
+/* ===== device pass ===== */
+/* reading floor: no label under 11px, 11.5px on touch and narrow screens */
+.x-viz-cap,.x-lab,.x-camp .x-camp-k,.x-dots-l,.pill-acc,.x-alt,.x-g,.x-scroll,.tag,.figs dt,.x-tab sup,.x-them span,.x-me span,.x-rail a span{font-size:11px}
+@media (max-width:900px),(pointer:coarse){.x-viz-cap,.x-lab,.x-camp .x-camp-k,.x-dots-l,.pill-acc,.x-alt,.x-g,.x-scroll,.tag,.figs dt,.x-tab sup,.x-them span,.x-me span{font-size:11.5px}}
+/* comfortable tap areas without changing how things look */
+.dots button{position:relative}
+.dots button::after{content:"";position:absolute;inset:-7px}
+@media (pointer:coarse){.dots button{width:30px;height:30px}}
+.x-rail a::after{content:"";position:absolute;inset:-13px}
+/* hero: copy sits above the vine, vine fades out downward and shrinks on short or mid-size screens */
+.x-hero .x-hero-in{position:relative;z-index:2}
+.x-hero .bough-cv{-webkit-mask-image:linear-gradient(180deg,#000 0,#000 55%,transparent 100%);mask-image:linear-gradient(180deg,#000 0,#000 55%,transparent 100%)}
+@media (max-height:520px){.x-hero .bough-cv{width:min(250px,34vw)}}
+@media (min-width:561px) and (max-width:1000px) and (min-height:521px){.x-hero .bough-cv{width:min(380px,56vw)}}
+.x-hero .x-sub{color:#E8D5CF}
+/* the floating button gets compact on short landscape screens */
+@media (max-height:520px){.btn.primary.float-cta{padding:9px 16px;min-height:0;height:auto;line-height:1.2;font-size:.8rem;bottom:calc(10px + env(safe-area-inset-bottom,0px));right:calc(10px + env(safe-area-inset-right,0px))}}
+/* big monitors: everything built in rem grows gently with the screen (about +12% at 1080p, +29% at 1440p) */
+@media (min-width:1700px) and (min-height:900px){html{font-size:clamp(16px,calc(16px + (min(100vw * .5625,100vh) - 810px) * .0075),22px)}}
+/* statement: words that are not lit yet stay readable */
+.x-fill .w{color:rgba(255,243,234,.26)}
+.x-base{font-size:11px}
+@media (max-width:900px),(pointer:coarse){.x-base{font-size:11.5px}}
+/* long pills (e.g. tool lists inside the speed tiers) wrap instead of pushing the page wider on 320px phones */
+.tier .pill,.tier .pills .pill{white-space:normal;max-width:100%;line-height:1.3;border-radius:16px}

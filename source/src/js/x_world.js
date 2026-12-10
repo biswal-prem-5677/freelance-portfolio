@@ -6,7 +6,7 @@
   var PB = W.PB = W.PB || {};
   if (!cv) return;
   var mobile = W.matchMedia('(max-width:820px)').matches || W.matchMedia('(pointer:coarse)').matches;
-  var MAXN = mobile ? 6500 : 15000, draw = MAXN, DPR = Math.min(W.devicePixelRatio || 1, mobile ? 1.5 : 1.75);
+  var MAXN = mobile ? 6500 : 15000, draw = MAXN, DPR = Math.min(W.devicePixelRatio || 1, mobile ? 1.5 : 1.75), dimK = 1;
   var gl = null, prog = null, loc = {}, bufs = [], sbuf = null, asp = 1, vw = 1, vh = 1, running = false, started = false, calm = false, lost = false, t0 = performance.now(), raf = 0;
   var anchors = [], mouse = { x: 0, y: 0, s: 0, tx: 0, ty: 0, last: 0 }, pulse = { x: 0, y: 0, t: -9 }, intro = 0, introT0 = 0;
   var ROT = [0, 1, 1, 0, 1, 0];
@@ -148,7 +148,7 @@
     else { moonC.x = vww < 900 ? 0.55 : 0.5; moonC.y = vww < 900 ? 0.62 : 0.3; moonC.r = vww < 900 ? 0.26 : 0.34; }
   }
   function resize(force) {
-    if (!gl) return; vw = W.innerWidth; vh = W.innerHeight;
+    if (!gl) return; vw = W.innerWidth; vh = W.innerHeight; dimK = vw < 760 ? 0.8 : 1;
     var dpr = DPR, w = Math.round(vw * dpr), h = Math.round(vh * dpr);
     if (cv.width !== w || cv.height !== h) { cv.width = w; cv.height = h; }
     gl.viewport(0, 0, w, h); var na = vw / vh; var changed = Math.abs(na - asp) > 0.001 || force; asp = na;
@@ -177,14 +177,18 @@
     if (!gl || lost) return;
     var t = (now - t0) / 1000, st = state(), sp = PB.sp || 0;
     var dt = now - lastT; lastT = now;
-    if (running && dt > 0 && dt < 250) { ema += (dt - ema) * 0.06; frames++; if (frames > 120 && ema > 26 && draw > MAXN * 0.36) { draw = Math.floor(draw * 0.72); frames = 60; ema = 16; } }
+    if (running && dt > 0 && dt < 250) { ema += (dt - ema) * 0.06; frames++; if (frames > 120 && ema > 26) {
+      if (draw > MAXN * 0.36) { draw = Math.floor(draw * 0.72); frames = 60; ema = 16; }
+      else if (DPR > 1) { DPR = 1; frames = 60; ema = 16; setTimeout(function () { resize(true); }, 0); }
+      else if (ema > 40 && !calm) { ema = 16; setTimeout(function () { H.classList.add('calm'); PB.world.calm(true); }, 0); }
+    } }
     if (started) { intro = Math.min(1, (now - introT0) / 2600); }
     var m = mouse, idle = (now - m.last) > 1400; m.s += ((idle ? 0 : 1) - m.s) * 0.08; m.x += (m.tx - m.x) * 0.25; m.y += (m.ty - m.y) * 0.25;
     var pa = Math.max(0, (now - pulse.t) / 1000);
     gl.clear(gl.COLOR_BUFFER_BIT);
     gl.uniform1f(loc.uA, st.a); gl.uniform1f(loc.uB, st.b); gl.uniform1f(loc.uF, st.f); gl.uniform1f(loc.uT, calm ? 0 : t); gl.uniform1f(loc.uAsp, asp); gl.uniform1f(loc.uDpr, DPR);
     gl.uniform1f(loc.uV, calm ? 0 : Math.min(1.4, Math.abs(PB.v || 0) / 40)); gl.uniform1f(loc.uRa, ROT[st.a]); gl.uniform1f(loc.uRb, ROT[st.b]);
-    gl.uniform1f(loc.uI, started ? intro : (PB.reduce ? 1 : 0)); gl.uniform1f(loc.uSc, sp); gl.uniform1f(loc.uDim, st.dim);
+    gl.uniform1f(loc.uI, started ? intro : (PB.reduce ? 1 : 0)); gl.uniform1f(loc.uSc, sp); gl.uniform1f(loc.uDim, st.dim * dimK);
     gl.uniform2f(loc.uM, m.x, m.y); gl.uniform1f(loc.uMS, calm ? 0 : m.s); gl.uniform3f(loc.uP, pulse.x, pulse.y, pa < 1.6 ? pa : 9);
     gl.drawArrays(gl.POINTS, 0, draw);
   }
