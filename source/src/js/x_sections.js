@@ -384,12 +384,35 @@
     PB.hooks.push({ measure: lab });
   }
 
+  /* ---------- FAQ accordion ---------- */
+  function faq() {
+    var list = D.querySelector('.x-qa-list'); if (!list) return;
+    var items = $$('.x-qa', list);
+    function set(it, open) {
+      it.classList.toggle('open', open);
+      var b = it.querySelector('.x-qa-q button'); if (b) b.setAttribute('aria-expanded', open ? 'true' : 'false');
+    }
+    var btns = items.map(function (it) { return it.querySelector('.x-qa-q button'); });
+    items.forEach(function (it, i) {
+      var b = btns[i]; if (!b) return;
+      b.addEventListener('click', function () { set(it, !it.classList.contains('open')); });
+      b.addEventListener('keydown', function (e) {
+        var k = e.key, j = -1;
+        if (k === 'ArrowDown') j = (i + 1) % btns.length;
+        else if (k === 'ArrowUp') j = (i - 1 + btns.length) % btns.length;
+        else if (k === 'Home') j = 0;
+        else if (k === 'End') j = btns.length - 1;
+        if (j > -1) { e.preventDefault(); btns[j].focus(); }
+      });
+    });
+  }
+
   function toTop() {
     $$('[data-top]').forEach(function (b) { b.addEventListener('click', function () { W.scrollTo({ top: 0, behavior: NOANIM ? 'auto' : 'smooth' }); }); });
   }
 
   PB.initSections = function () {
-    var steps = [stateFill, services, climb, work, research, separators, toTop];
+    var steps = [stateFill, services, climb, work, research, faq, separators, toTop];
     steps.forEach(function (fn) { try { fn(); } catch (e) { if (W.console) console.error('[sections]', fn.name, e); } });
   };
 })();

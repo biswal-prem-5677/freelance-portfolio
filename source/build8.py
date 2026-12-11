@@ -82,17 +82,19 @@ tools = must(tools, '<section class="sec" id="tools"><div class="wrap">', '<sect
 tools = rehead(tools, '09', 'Tools &amp; stack', 'From classical ML to GenAI agents and BI, <em>in one toolkit</em>')
 tools = must(tools, '<!--@@DESK@@-->', rd('desk.html'))
 
+faq = part('faq')
+
 book = part('v7_book')
-book = must(book, '<section class="sec" id="book"><div class="wrap">', '<section class="x-sec x-book" id="book" data-world="4" data-dim=".4"><div class="wrap"><p class="x-eyebrow" data-r style="margin-bottom:22px"><b>10</b> Book a call</p>')
+book = must(book, '<section class="sec" id="book"><div class="wrap">', '<section class="x-sec x-book" id="book" data-world="4" data-dim=".4"><div class="wrap"><p class="x-eyebrow" data-r style="margin-bottom:22px"><b>11</b> Book a call</p>')
 
 connect = part('v7_connect')
 connect = must(connect, '<section class="sec" id="connect"><div class="wrap">', '<section class="x-sec x-connect" id="connect" data-world="5" data-dim="1"><div class="wrap">')
-connect = rehead(connect, '11', 'Connect', 'Let’s build something you can <em>rely on</em>')
+connect = rehead(connect, '12', 'Connect', 'Let’s build something you can <em>rely on</em>')
 connect = must(connect, '<!--@@CONNECT@@-->', rd('connect_art.html'), 1) if '<!--@@CONNECT@@-->' in connect else connect
 
 main = '\n'.join([
     hero, proof, sep('Services'), part('services'), part('why'), sep('Process'), part('approach'), sep('Work'), work, research,
-    sep('About'), about, speed, sep('Tools'), tools, sep('Book a call'), book, connect, part('summit'), '</main>'])
+    sep('About'), about, speed, sep('Tools'), tools, sep('Questions'), faq, sep('Book a call'), book, connect, part('summit'), '</main>'])
 
 body = '\n'.join([
     part('v7_defs'), part('v7_fall'), part('shell_top'), main, part('v7_footer'), part('v7_dialog'), part('v7_lightbox'), part('v7_floatcta')])

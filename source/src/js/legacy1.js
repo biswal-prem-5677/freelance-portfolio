@@ -151,14 +151,66 @@
     else pile.classList.add('in');
   }
 
-  /* Email buttons open the mail app with my address already in "To". The address is never printed on the page. */
+  /* ---- Email helpers. The address is assembled at runtime and never printed on the page. ---- */
+  var formMail = null; /* set below once the enquiry form exists: returns the current answers */
+  function dropLoneSurrogate(t) { var c = t.charCodeAt(t.length - 1); return (c >= 0xD800 && c <= 0xDBFF) ? t.slice(0, -1) : t; }
+  /* Build a link that stays under a length limit (some mail apps refuse long mailto links); only the body is shortened. */
+  function fitLink(make, body, max) {
+    var b = body, u = make(b), cut = false;
+    while (u.length > max && b.length > 120) {
+      b = dropLoneSurrogate(b.slice(0, Math.max(120, Math.floor(b.length * 0.86)))); cut = true; u = make(b + '\n[...]');
+    }
+    return { url: u, cut: cut };
+  }
+  function mailLinks(subject, body) {
+    var m = fitLink(function (b) { return 'mailto:' + EMAIL + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(b); }, body, 1900);
+    var g = fitLink(function (b) { return 'https://mail.google.com/mail/?view=cm&fs=1&to=' + encodeURIComponent(EMAIL) + '&su=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(b); }, body, 7000);
+    return { mailto: m.url, gmail: g.url, cut: m.cut, subject: subject, body: body };
+  }
+  function copyText(text) {
+    return new Promise(function (resolve, reject) {
+      function legacy() {
+        var host = document.querySelector('dialog[open]') || document.body, ta = document.createElement('textarea');
+        try {
+          ta.value = text; ta.setAttribute('readonly', ''); ta.setAttribute('aria-hidden', 'true');
+          ta.style.cssText = 'position:fixed;left:0;top:0;width:1px;height:1px;opacity:0;pointer-events:none';
+          host.appendChild(ta); ta.select(); ta.setSelectionRange(0, text.length);
+          var ok = document.execCommand('copy'); host.removeChild(ta);
+          if (ok) resolve(); else reject(new Error('copy refused'));
+        } catch (e) { try { host.removeChild(ta); } catch (_) {} reject(e); }
+      }
+      if (navigator.clipboard && navigator.clipboard.writeText && window.isSecureContext) navigator.clipboard.writeText(text).then(resolve, legacy);
+      else legacy();
+    });
+  }
+  var TICK = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
+  function flash(btn, ok) {
+    if (!btn) return;
+    if (!btn.hasAttribute('data-label')) btn.setAttribute('data-label', btn.innerHTML);
+    btn.setAttribute('aria-live', 'polite');
+    btn.innerHTML = ok ? TICK + 'Copied' : 'Could not copy';
+    btn.classList.toggle('done', !!ok);
+    clearTimeout(btn._t);
+    btn._t = setTimeout(function () { btn.innerHTML = btn.getAttribute('data-label'); btn.classList.remove('done'); }, 2200);
+  }
+  function bindCopy(btn, getText) {
+    btn.addEventListener('click', function () { copyText(getText()).then(function () { flash(btn, true); }, function () { flash(btn, false); }); });
+  }
+  document.querySelectorAll('[data-copy-mail]').forEach(function (btn) { bindCopy(btn, function () { return EMAIL; }); });
+
+  /* Email buttons open the mail app with my address already in "To". Inside the enquiry form they carry the answers typed so far. */
+  var quickMail = null; /* shows the "no mail app?" options; set below */
   document.querySelectorAll('[data-mail]').forEach(function (btn) {
     btn.addEventListener('click', function () {
-      var svc = btn.getAttribute('data-service') || '';
-      var body = 'Hi Priyabrata,\n\nWhat I need help with:\n\nBudget:\nTimeline / urgency:\nMy availability for a call:\n\nThanks,';
+      var svc = btn.getAttribute('data-service') || '', href;
+      var inForm = formMail && btn.closest && btn.closest('#enquiry');
+      if (inForm) { var info = formMail(); href = info.mailto; if (quickMail) quickMail(info, true); }
+      else {
+        var body = 'Hi Priyabrata,\n\nWhat I need help with:\n\nBudget:\nTimeline / urgency:\nMy availability for a call:\n\nThanks,';
+        href = mailLinks('Project enquiry' + (svc ? ': ' + svc : ''), body).mailto;
+      }
       var a = document.createElement('a');
-      a.href = 'mailto:' + EMAIL + '?subject=' + encodeURIComponent('Project enquiry' + (svc ? ': ' + svc : '')) + '&body=' + encodeURIComponent(body);
-      a.style.display = 'none'; document.body.appendChild(a); a.click(); a.remove();
+      a.href = href; a.style.display = 'none'; document.body.appendChild(a); a.click(); a.remove();
     });
   });
 
@@ -171,11 +223,17 @@
 
   var FIELDS = [['name', 'Name'], ['email', 'Email'], ['phone', 'Phone / WhatsApp'], ['company', 'Company'], ['service', 'Service needed'],
     ['budget', 'Budget'], ['timeline', 'Timeline and urgency'], ['availability', 'Best time to talk'], ['contact', 'Preferred way to reply'], ['link', 'Reference link']];
-  function mailtoFor(data) {
-    var subject = 'Project enquiry: ' + data.service + ' (' + data.name + ')';
-    var body = FIELDS.map(function (f) { return f[1] + ': ' + (data[f[0]] || '-'); }).join('\n') + '\n\nProject details:\n' + data.details;
-    return 'mailto:' + EMAIL + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
+  function enquiryInfo(data) {
+    var subject = 'Project enquiry: ' + (data.service || 'General') + (data.name ? ' (' + data.name + ')' : '');
+    var body = FIELDS.map(function (f) { return f[1] + ': ' + (data[f[0]] || '-'); }).join('\n') + '\n\nProject details:\n' + (data.details || '-');
+    return mailLinks(subject, body);
   }
+  function mailtoFor(data) { return enquiryInfo(data).mailto; }
+  function currentData() {
+    var d = {}; FIELDS.forEach(function (f) { d[f[0]] = ((form.elements[f[0]] && form.elements[f[0]].value) || '').trim(); });
+    d.details = (form.elements.details.value || '').trim(); return d;
+  }
+  formMail = function () { return enquiryInfo(currentData()); };
   var DRAFT = 'pb_enquiry_draft';
   function saveDraft(d) { try { localStorage.setItem(DRAFT, JSON.stringify(d)); } catch (e) {} }
   function clearDraft() { try { localStorage.removeItem(DRAFT); } catch (e) {} }
@@ -184,6 +242,24 @@
     state.innerHTML = html;
   }
   function esc(s) { return String(s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+
+  /* Options for people who have no mail app set up: open the mail app, Gmail in a new tab, or copy the message / address. */
+  function mailOptions(info, opened) {
+    var intro = opened
+      ? 'Your email app should open with your answers filled in. If nothing happened, you may not have a mail app set up. Use one of these instead:'
+      : 'I could not send this directly from here, so your answers are ready as an email instead. Pick whichever way suits you; nothing is lost.';
+    var note = info.cut ? '<span class="fine">Your message is long, so an email app may show a shortened version. Press Copy message to paste the full text.</span>' : '';
+    setState('', intro + '<div class="alt">'
+      + (opened ? '' : '<a class="btn primary" href="' + esc(info.mailto) + '">Open my email app</a>')
+      + '<a class="btn' + (opened ? ' primary' : '') + '" href="' + esc(info.gmail) + '" target="_blank" rel="noopener">Open in Gmail</a>'
+      + '<button class="btn" type="button" data-copy-msg>Copy message</button>'
+      + '<button class="btn" type="button" data-copy-addr>Copy email address</button></div>'
+      + note + '<span class="fine">Using another mail service? Copy the address and the message, then paste them into a new email. Your answers are saved on this device, so nothing is lost if you close this window.</span>');
+    var m = state.querySelector('[data-copy-msg]'), a = state.querySelector('[data-copy-addr]');
+    if (m) bindCopy(m, function () { return 'Subject: ' + info.subject + '\n\n' + info.body; });
+    if (a) bindCopy(a, function () { return EMAIL; });
+  }
+  quickMail = mailOptions;
 
   function openForm(service) {
     lastFocus = document.activeElement;
@@ -230,7 +306,7 @@
     setState('', 'Sending your brief…');
     var fallback = function () {
       form.classList.remove('sending');
-      setState('', 'I could not send this directly from here, so your answers are ready in an email instead. Press the button and your email app opens with everything filled in; just hit send.<br><div class="alt"><a class="btn primary" href="' + esc(mailtoFor(data)) + '">Open my email app</a></div><br><span class="fine">Your answers are saved on this device, so nothing is lost if you close this window.</span>');
+      mailOptions(enquiryInfo(data), false);
     };
     var ctrl = window.AbortController ? new AbortController() : null;
     var to = setTimeout(function () { if (ctrl) ctrl.abort(); }, 12000);

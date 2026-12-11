@@ -140,7 +140,7 @@
       D.addEventListener('keydown', function (e) { if (e.key === 'Escape' && menu.classList.contains('open')) { setMenu(false); mb.focus(); } });
       W.addEventListener('resize', function () { if (W.innerWidth >= 900 && menu.classList.contains('open')) setMenu(false); });
     }
-    var ids = ['hero', 'proof', 'services', 'why', 'approach', 'work', 'research', 'about', 'speed', 'tools', 'book', 'connect'];
+    var ids = ['hero', 'proof', 'services', 'why', 'approach', 'work', 'research', 'about', 'speed', 'tools', 'faq', 'book', 'connect'];
     secs = ids.map(function (id) { var el = $(id); return el ? { id: id, el: el, top: 0 } : null; }).filter(Boolean);
   }
   function movePill(a) {
@@ -215,7 +215,8 @@
       ['Go to About', 'Who is behind the work', '06', function () { go('about'); }, 'jump'],
       ['Go to Depth & speed', 'Proficiency and turnaround', '07', function () { go('speed'); }, 'jump'],
       ['Go to Tools', 'The stack on my desk', '08', function () { go('tools'); }, 'jump'],
-      ['Go to Connect', 'Socials and contact', '09', function () { go('connect'); }, 'jump'],
+      ['Go to FAQ', 'Questions before you hire me', '09', function () { go('faq'); }, 'jump'],
+      ['Go to Connect', 'Socials and contact', '10', function () { go('connect'); }, 'jump'],
       ['Back to top', 'Return to base camp', '↑', function () { W.scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' }); }, 'jump'],
       ['GitHub', 'biswal-prem-5677', 'GH', function () { ext('https://github.com/biswal-prem-5677'); }, 'link'],
       ['LinkedIn', 'priyabrata-biswal', 'in', function () { ext('https://www.linkedin.com/in/priyabrata-biswal-a58998341'); }, 'link'],
