@@ -267,7 +267,7 @@
     var el = $('pre'), n = $('pre-n');
     if (!el || !H.classList.contains('pre-on')) { ready(); return; }
     var seen = false; try { seen = !!sessionStorage.getItem('pb8'); sessionStorage.setItem('pb8', '1'); } catch (e) {}
-    var t0 = performance.now(), dur = seen ? 800 : 1900, loaded = D.readyState === 'complete', fin = false, shown = 0;
+    var t0 = performance.now(), dur = seen ? 500 : 1300, loaded = D.readyState === 'complete', fin = false, shown = 0;
     W.addEventListener('load', function () { loaded = true; });
     function finish() {
       if (fin) return; fin = true; el.classList.add('go'); H.classList.remove('pre-on'); H.classList.add('ready-soon');

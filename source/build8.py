@@ -101,6 +101,12 @@ body = '\n'.join([
 
 # ---------- css ----------
 css = '\n'.join(rd(f) for f in ('fonts.css', 'legacy.css', 'x_base.css', 'x_shell.css', 'x_sections.css'))
+# vh fallback for every svh length (older Android WebViews and Safari before 15.4 ignore svh)
+def _vh_fallback(text):
+    def dup(m):
+        return '%s:%s;%s:%s;' % (m.group(1), m.group(2).replace('svh', 'vh'), m.group(1), m.group(2))
+    return re.sub(r'(?<![\w-])((?:--)?[a-z][a-z-]*):([^;{}]*\dsvh[^;{}]*);', dup, text)
+css = _vh_fallback(css)
 # ---------- js ----------
 scripts = ['legacy1', 'legacy2', 'legacy3', 'brain', 'desk', 'connect', 'x_core', 'x_world', 'x_sections']
 js = ''.join('<script>' + rd('js/%s.js' % n).replace('</script', '<\\/script') + '</script>\n' for n in scripts)

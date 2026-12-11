@@ -133,7 +133,7 @@
 .pills{ list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
 .pill{ display: inline-flex; align-items: center; gap: 8px; padding: 4px 12px 4px 4px; border: 1px solid var(--line-2); border-radius: 999px; background: var(--surface); color: var(--fg); font: 400 .8rem var(--font-body); white-space: nowrap; cursor: default; transition: border-color .25s, box-shadow .3s, background-color .3s, transform .25s, color .25s; }
 .pill:hover{ border-color: var(--hot); background-color: rgba(var(--glow), .24); color: #fff; box-shadow: 0 0 0 1px rgba(var(--glow), .4), 0 0 26px -2px rgba(var(--glow), .8), inset 0 0 16px rgba(var(--glow), .3); transform: translateY(-2px); }
-.mono{ flex: none; display: grid; place-items: center; min-width: 24px; height: 24px; padding: 0 5px; border-radius: 999px; background: color-mix(in srgb, var(--c, #F7C9C0) 20%, #170B11); border: 1px solid color-mix(in srgb, var(--c, #F7C9C0) 70%, transparent); color: var(--c, #F7C9C0); font: 600 .62rem/1 var(--font-mono); letter-spacing: .02em; }
+.mono{ flex: none; display: grid; place-items: center; min-width: 24px; height: 24px; padding: 0 5px; border-radius: 999px; background: #2c1a21; border: 1px solid rgba(247, 201, 192, .5); background: color-mix(in srgb, var(--c, #F7C9C0) 20%, #170B11); border: 1px solid color-mix(in srgb, var(--c, #F7C9C0) 70%, transparent); color: var(--c, #F7C9C0); font: 600 .62rem/1 var(--font-mono); letter-spacing: .02em; }
 .pills.sm .pill{ font-size: .74rem; padding: 3px 10px 3px 3px; }
 .pills.sm .mono{ min-width: 21px; height: 21px; font-size: .58rem; }
 .pills.plain .pill{ padding: 5px 12px; background: var(--bg-2); color: var(--muted); }
@@ -399,9 +399,9 @@ html.js [data-bars] .fill, html.js [data-bars] .pr-fill, html.js [data-bars] .tl
 @media (min-width: 1000px){.mug-art{ display: block; }}
 .float-cta{ position: fixed; z-index: 45; right: calc(16px + env(safe-area-inset-right, 0px)); bottom: calc(16px + env(safe-area-inset-bottom, 0px)); transition: opacity .3s, transform .3s, box-shadow .3s, background-color .3s; }
 .float-cta.hide{ opacity: 0; pointer-events: none; transform: translateY(12px); }
-dialog.modal{ border: 0; padding: 0; background: transparent; color: var(--fg); width: min(680px, calc(100% - 24px)); max-width: none; max-height: calc(100dvh - 24px); overflow: visible; margin: auto; }
+dialog.modal{ border: 0; padding: 0; background: transparent; color: var(--fg); width: min(680px, calc(100% - 24px)); max-width: none; max-height: calc(100vh - 24px); max-height: calc(100dvh - 24px); overflow: visible; margin: auto; }
 dialog.modal::backdrop{ background: rgba(8, 2, 5, .82); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); }
-.modal-box{ position: relative; max-height: calc(100dvh - 24px); overflow: auto; border: 1px solid rgba(var(--glow), .55); border-radius: 22px; padding: clamp(22px, 4vw, 36px); background: radial-gradient(80% 60% at 100% 0%, rgba(235, 32, 66, .34), transparent 70%), radial-gradient(60% 50% at 0% 100%, rgba(255, 200, 180, .08), transparent 70%), var(--surface); box-shadow: 0 0 90px -10px rgba(var(--glow), .6), 0 40px 100px -30px #000; }
+.modal-box{ position: relative; max-height: calc(100vh - 24px); max-height: calc(100dvh - 24px); overflow: auto; border: 1px solid rgba(var(--glow), .55); border-radius: 22px; padding: clamp(22px, 4vw, 36px); background: radial-gradient(80% 60% at 100% 0%, rgba(235, 32, 66, .34), transparent 70%), radial-gradient(60% 50% at 0% 100%, rgba(255, 200, 180, .08), transparent 70%), var(--surface); box-shadow: 0 0 90px -10px rgba(var(--glow), .6), 0 40px 100px -30px #000; }
 .modal-box h2{ font-size: clamp(1.4rem, 3.4vw, 1.9rem); padding-right: 44px; }
 .modal-box .intro{ margin-top: 10px; color: var(--muted); font-size: .94rem; max-width: 36em; }
 .x{ position: absolute; top: 14px; right: 14px; width: 38px; height: 38px; display: grid; place-items: center; border-radius: 50%; border: 1px solid var(--line-2); background: var(--surface-2); color: var(--cream); cursor: pointer; transition: border-color .25s, box-shadow .3s, background-color .3s; }
@@ -978,16 +978,16 @@ html.js [data-hero-in].in{opacity:1;transform:none}
 html.no-anim [data-hero-in]{opacity:1!important;transform:none!important;transition:none!important}
 
 /* ---------- hero ---------- */
-.x-hero{position:relative;min-height:100svh;display:flex;align-items:center;padding-top:calc(var(--nav-h) + clamp(14px,3.5svh,44px));padding-bottom:clamp(64px,9svh,110px);overflow:clip}
+.x-hero{position:relative;min-height:100vh;min-height:100svh;display:flex;align-items:center;padding-top:calc(var(--nav-h) + clamp(14px,3.5vh,44px));padding-top:calc(var(--nav-h) + clamp(14px,3.5svh,44px));padding-bottom:clamp(64px,9vh,110px);padding-bottom:clamp(64px,9svh,110px);overflow:hidden;overflow:clip}
 .x-hero .bough-cv{z-index:1;pointer-events:none;top:calc(var(--nav-h) - 8px);width:min(470px,62vw);opacity:.92}
 .x-hero-in{position:relative;z-index:3;width:100%}
 .x-avail{display:inline-flex;align-items:center;flex-wrap:wrap;gap:6px 12px;padding:8px 16px 8px 12px;border:1px solid var(--line-2);border-radius:999px;background:rgba(23,11,17,.62);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);font:500 .76rem var(--font-mono);letter-spacing:.05em;margin-bottom:clamp(16px,3svh,34px)}
 .x-avail em{font-style:normal;color:var(--muted);padding-left:12px;border-left:1px solid var(--line-2)}
 .x-hero-grid{display:grid;grid-template-columns:minmax(0,1.38fr) minmax(0,.62fr);gap:clamp(24px,4vw,72px);align-items:center}
-.x-h1{font-size:clamp(2.6rem,min(6.7vw,12.2svh),8rem);line-height:.92;letter-spacing:-.052em}
+.x-h1{font-size:clamp(2.6rem,min(6.7vw,12.2vh),8rem);font-size:clamp(2.6rem,min(6.7vw,12.2svh),8rem);line-height:.92;letter-spacing:-.052em}
 .x-h1 .ln{display:block}
 .x-h1 em{letter-spacing:-.02em}
-.x-sub{max-width:38em;color:var(--muted);margin-top:clamp(16px,2.8svh,30px);font-size:clamp(1rem,1.15vw,1.16rem)}
+.x-sub{max-width:38em;color:var(--muted);margin-top:clamp(16px,2.8vh,30px);margin-top:clamp(16px,2.8svh,30px);font-size:clamp(1rem,1.15vw,1.16rem)}
 .x-cta{display:flex;flex-wrap:wrap;gap:14px;margin-top:clamp(20px,3.4svh,38px)}
 .x-facts{list-style:none;display:flex;flex-wrap:wrap;gap:14px clamp(22px,3.2vw,52px);margin-top:clamp(22px,4svh,44px)}
 .x-facts li{max-width:13.5em;font-size:.82rem;line-height:1.4;color:var(--muted)}
@@ -1004,7 +1004,7 @@ html.no-anim [data-hero-in]{opacity:1!important;transform:none!important;transit
 
 /* ---------- proof ---------- */
 .x-state{height:290vh;position:relative}
-.x-state-in{isolation:isolate;position:sticky;top:0;height:100svh;display:flex;flex-direction:column;justify-content:center;gap:clamp(16px,3svh,32px);padding-block:calc(var(--nav-h) + 10px) 4svh}
+.x-state-in{isolation:isolate;position:sticky;top:0;height:100vh;height:100svh;display:flex;flex-direction:column;justify-content:center;gap:clamp(16px,3vh,32px);gap:clamp(16px,3svh,32px);padding-block:calc(var(--nav-h) + 10px) 4svh}
 .x-state-in::before{content:"";position:absolute;inset:-6% 0;z-index:-1;pointer-events:none;background:radial-gradient(58% 58% at 32% 50%,rgba(11,5,8,.78),rgba(11,5,8,.35) 55%,transparent 78%)}
 .x-fill{font:700 clamp(1.85rem,5vw,5rem)/1.05 var(--font-display);letter-spacing:-.04em;max-width:19.5em;text-wrap:balance}
 .x-fill .w{color:rgba(255,243,234,.13);transition:color .5s ease}
@@ -1079,7 +1079,7 @@ html.no-anim [data-hero-in]{opacity:1!important;transform:none!important;transit
 
 /* ---------- approach climb ---------- */
 .x-climb{position:relative;height:460vh}
-.x-climb-stick{position:sticky;top:0;height:100svh;overflow:hidden}
+.x-climb-stick{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
 .x-climb-fb{position:absolute;inset:0;pointer-events:none;opacity:0}
 .x-route{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;opacity:0;transition:opacity .5s}
 .x-climb.pinned .x-route{opacity:1}
@@ -1147,17 +1147,17 @@ html.no-anim [data-hero-in]{opacity:1!important;transform:none!important;transit
 
 /* ---------- research ---------- */
 .x-res-pin{height:300vh;position:relative}
-.x-res-stick{position:sticky;top:0;height:100svh;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,90px);align-items:center;padding-block:calc(var(--nav-h) + 8px) 18px}
-.x-res-l{display:grid;gap:clamp(14px,2.4svh,24px);align-content:center}
+.x-res-stick{position:sticky;top:0;height:100vh;height:100svh;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,90px);align-items:center;padding-block:calc(var(--nav-h) + 8px) 18px}
+.x-res-l{display:grid;gap:clamp(14px,2.4vh,24px);gap:clamp(14px,2.4svh,24px);align-content:center}
 .x-res-l h2{font-size:clamp(2rem,4.4vw,4.2rem)}
 .x-paper{padding:clamp(18px,2.2vw,30px);display:grid;gap:12px}
 .x-paper h3{font-size:clamp(1.02rem,1.5vw,1.3rem);line-height:1.28;letter-spacing:-.02em}
 .x-paper .venue{font:500 .72rem var(--font-mono);letter-spacing:.06em;color:var(--blush)}
 .x-paper .finding{color:var(--muted);font-size:.96rem}
 .pill-acc{justify-self:start;font:500 .68rem var(--font-mono);letter-spacing:.1em;text-transform:uppercase;background:rgba(61,220,151,.12);color:var(--live);padding:5px 12px;border-radius:999px;border:1px solid rgba(61,220,151,.4)}
-.x-res-r{display:grid;gap:clamp(16px,3svh,30px);align-content:center}
+.x-res-r{display:grid;gap:clamp(16px,3vh,30px);gap:clamp(16px,3svh,30px);align-content:center}
 .x-meter{--w:99;position:relative;padding:clamp(18px,2.4vw,32px);border-radius:22px;border:1px solid var(--line-2);background:linear-gradient(160deg,rgba(33,16,26,.86),rgba(14,6,10,.9));display:grid;gap:18px}
-.x-bar{position:relative;height:clamp(64px,10svh,96px);border-radius:14px;background:var(--track);overflow:hidden;border:1px solid var(--line-2)}
+.x-bar{position:relative;height:clamp(64px,10vh,96px);height:clamp(64px,10svh,96px);border-radius:14px;background:var(--track);overflow:hidden;border:1px solid var(--line-2)}
 .x-bar-fill{position:absolute;inset:0 auto 0 0;width:calc(var(--w)*1%);background:linear-gradient(90deg,var(--crimson),var(--hot));box-shadow:0 0 36px rgba(var(--glow),.7)}
 .x-bar-leak{position:absolute;inset:0 auto 0 calc(var(--lk)*1%);width:calc((var(--w) - var(--lk))*1%);min-width:0;background:repeating-linear-gradient(135deg,rgba(255,233,220,.35) 0 6px,transparent 6px 12px);opacity:calc(var(--lo,1))}
 .x-bar b{position:absolute;right:16px;top:50%;translate:0 -50%;font:700 clamp(1.5rem,3.4vw,2.8rem)/1 var(--font-display);letter-spacing:-.04em;color:#fff;text-shadow:0 2px 14px rgba(0,0,0,.6);transition:opacity .25s}
@@ -1228,7 +1228,7 @@ html.js .card[data-r].in{transition:opacity .9s var(--ease),transform .5s var(--
 
 @media (max-width:600px){.x-base{height:auto;min-height:40px}.x-base span{left:0;translate:0;padding:8px 0 0;white-space:normal;max-width:100%}.x-base::before{top:-14px;height:14px}}
 
-.x-summit{position:relative;min-height:90svh;display:grid;align-items:end;justify-items:center;text-align:center;padding-bottom:clamp(28px,7svh,72px)}
+.x-summit{position:relative;min-height:90vh;min-height:90svh;display:grid;align-items:end;justify-items:center;text-align:center;padding-bottom:clamp(28px,7svh,72px)}
 .x-summit .wrap{display:grid;gap:18px;justify-items:center}
 .x-summit .x-eyebrow{justify-content:center}
 
@@ -1265,7 +1265,7 @@ html.js .card[data-r].in{transition:opacity .9s var(--ease),transform .5s var(--
 .tier .pill,.tier .pills .pill{white-space:normal;max-width:100%;line-height:1.3;border-radius:16px}
 
 /* ---------- hero quick-start chips ---------- */
-.x-quick{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:clamp(14px,2.4svh,26px)}
+.x-quick{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:20px;margin-top:clamp(14px,2.4svh,26px)}
 .x-quick .x-lab{margin-right:6px}
 .x-chip{-webkit-appearance:none;appearance:none;display:inline-flex;align-items:center;gap:8px;min-height:36px;padding:0 15px 0 13px;border:1px solid var(--line-2);border-radius:999px;background-color:rgba(23,11,17,.62);color:var(--fg);font:500 .8rem var(--font-body);letter-spacing:.005em;cursor:pointer;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);transition:border-color .25s,box-shadow .3s,background-color .3s,transform .25s,color .25s}
 .x-chip::before{content:"";flex:none;width:6px;height:6px;border-radius:50%;background:var(--hot);box-shadow:0 0 8px var(--hot)}
@@ -1780,14 +1780,14 @@ html.no-anim .x-qa-a,html.no-anim .x-qa-q .ic,html.no-anim .x-qa-q .ic::before,h
 <div class="x-faq-grid">
 <header class="x-head x-faq-head"><p class="x-eyebrow" data-r><b>10</b> Questions</p><h2 id="faq-h" data-split>What people ask <em>before they hire me</em></h2><p class="x-lede" data-r>Straight answers to what most clients want to know first. Your question is not here? Ask me directly and I will reply personally.</p><button class="btn primary xl mag" type="button" data-open-form data-service="A question before starting" data-r>Ask your own question<svg class="arr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></header>
 <div class="x-qa-list">
-<div class="card gl x-qa open" data-r style="--d:0"><h3 class="x-qa-q"><button type="button" id="faq-q1" aria-expanded="true" aria-controls="faq-a1"><span class="n">01</span><span class="t">How does a project start?</span><span class="ic" aria-hidden="true"></span></button></h3><div class="x-qa-a" id="faq-a1" role="region" aria-labelledby="faq-q1"><div class="x-qa-in"><p>With a short call or a written brief, whichever you prefer. I reply within the day with an approach, a timeline and next steps. Before any work begins you get a firm scope, an estimate and a way to measure success, so you know what you are paying for and how we will both know it worked.</p></div></div></div>
-<div class="card gl x-qa" data-r style="--d:1"><h3 class="x-qa-q"><button type="button" id="faq-q2" aria-expanded="false" aria-controls="faq-a2"><span class="n">02</span><span class="t">How long will it take?</span><span class="ic" aria-hidden="true"></span></button></h3><div class="x-qa-a" id="faq-a2" role="region" aria-labelledby="faq-q2"><div class="x-qa-in"><p>Everyday jobs such as spreadsheets, reports and dashboards take 1 to 3 days. Analysis and automation take 3 days to a week. Agents and AI features usually take 1 to 3 weeks, and fully custom-coded systems 4 to 10 weeks. You see a working version early, and you get a firm estimate before any work starts.</p><p>Fixed deadline? <button class="x-link" type="button" data-open-form data-service="A fixed deadline">Tell me the date</button> and I will say honestly whether it is possible.</p></div></div></div>
-<div class="card gl x-qa" data-r style="--d:2"><h3 class="x-qa-q"><button type="button" id="faq-q3" aria-expanded="false" aria-controls="faq-a3"><span class="n">03</span><span class="t">What do I get at the end?</span><span class="ic" aria-hidden="true"></span></button></h3><div class="x-qa-a" id="faq-a3" role="region" aria-labelledby="faq-q3"><div class="x-qa-in"><p>A clean GitHub repository, a README and a Docker setup, so your team can run and extend the work without me. If anything in the handover is unclear, ask and I will explain it.</p></div></div></div>
-<div class="card gl x-qa" data-r style="--d:3"><h3 class="x-qa-q"><button type="button" id="faq-q4" aria-expanded="false" aria-controls="faq-a4"><span class="n">04</span><span class="t">How will I know it actually works?</span><span class="ic" aria-hidden="true"></span></button></h3><div class="x-qa-a" id="faq-a4" role="region" aria-labelledby="faq-q4"><div class="x-qa-in"><p>Every build is tested on real data against honest baselines, and we agree the number that counts as success before I start. If something does not work, I tell you plainly. It is a habit from my research: I once showed that a reported accuracy of about 99% came from target leakage, and I check for that kind of mistake on every project.</p></div></div></div>
-<div class="card gl x-qa" data-r style="--d:3"><h3 class="x-qa-q"><button type="button" id="faq-q5" aria-expanded="false" aria-controls="faq-a5"><span class="n">05</span><span class="t">Which time zone do you work in, and how do we talk?</span><span class="ic" aria-hidden="true"></span></button></h3><div class="x-qa-a" id="faq-a5" role="region" aria-labelledby="faq-q5"><div class="x-qa-in"><p>I work from India (IST) with clients worldwide. Email or message me any time and I reply within the day. Calls are Monday to Saturday before 9 AM or after 7 PM IST, and any time on Sunday. Updates come in plain language at every milestone, in English, Hindi or Odia.</p></div></div></div>
-<div class="card gl x-qa" data-r style="--d:3"><h3 class="x-qa-q"><button type="button" id="faq-q6" aria-expanded="false" aria-controls="faq-a6"><span class="n">06</span><span class="t">How do you charge?</span><span class="ic" aria-hidden="true"></span></button></h3><div class="x-qa-a" id="faq-a6" role="region" aria-labelledby="faq-q6"><div class="x-qa-in"><p>Project-based with a fixed scope, or part-time for ongoing work. You choose the currency you want to be quoted in, and you get a clear estimate before anything starts, so there are no surprises later.</p></div></div></div>
-<div class="card gl x-qa" data-r style="--d:3"><h3 class="x-qa-q"><button type="button" id="faq-q7" aria-expanded="false" aria-controls="faq-a7"><span class="n">07</span><span class="t">What work do you not take on?</span><span class="ic" aria-hidden="true"></span></button></h3><div class="x-qa-a" id="faq-a7" role="region" aria-labelledby="faq-q7"><div class="x-qa-in"><p>Three things: promising an accuracy number before anyone has seen the data, teaching, tutoring or content-creation work, and roles that need someone on site. Everything else on this page I am happy to talk through, including small jobs.</p></div></div></div>
-<div class="card gl x-qa" data-r style="--d:3"><h3 class="x-qa-q"><button type="button" id="faq-q8" aria-expanded="false" aria-controls="faq-a8"><span class="n">08</span><span class="t">What happens to my data?</span><span class="ic" aria-hidden="true"></span></button></h3><div class="x-qa-a" id="faq-a8" role="region" aria-labelledby="faq-q8"><div class="x-qa-in"><p>The details you send through the form are used only to reply to your enquiry. For project work I ask only for the data the job needs, and I can work inside your own environment under your access rules. If you need an NDA first, say so in your brief and we will settle it before you share anything sensitive.</p></div></div></div>
+<div class="card gl x-qa open" data-r style="--d:0"><h3 class="x-qa-q"><button type="button" id="faq-q1" aria-expanded="true" aria-controls="faq-a1"><span class="n">01</span><span class="t">How does a project start?</span><span class="ic" aria-hidden="true"></span></button></h3><div class="x-qa-a" id="faq-a1"><div class="x-qa-in"><p>With a short call or a written brief, whichever you prefer. I reply within the day with an approach, a timeline and next steps. Before any work begins you get a firm scope, an estimate and a way to measure success, so you know what you are paying for and how we will both know it worked.</p></div></div></div>
+<div class="card gl x-qa" data-r style="--d:1"><h3 class="x-qa-q"><button type="button" id="faq-q2" aria-expanded="false" aria-controls="faq-a2"><span class="n">02</span><span class="t">How long will it take?</span><span class="ic" aria-hidden="true"></span></button></h3><div class="x-qa-a" id="faq-a2"><div class="x-qa-in"><p>Everyday jobs such as spreadsheets, reports and dashboards take 1 to 3 days. Analysis and automation take 3 days to a week. Agents and AI features usually take 1 to 3 weeks, and fully custom-coded systems 4 to 10 weeks. You see a working version early, and you get a firm estimate before any work starts.</p><p>Fixed deadline? <button class="x-link" type="button" data-open-form data-service="A fixed deadline">Tell me the date</button> and I will say honestly whether it is possible.</p></div></div></div>
+<div class="card gl x-qa" data-r style="--d:2"><h3 class="x-qa-q"><button type="button" id="faq-q3" aria-expanded="false" aria-controls="faq-a3"><span class="n">03</span><span class="t">What do I get at the end?</span><span class="ic" aria-hidden="true"></span></button></h3><div class="x-qa-a" id="faq-a3"><div class="x-qa-in"><p>A clean GitHub repository, a README and a Docker setup, so your team can run and extend the work without me. If anything in the handover is unclear, ask and I will explain it.</p></div></div></div>
+<div class="card gl x-qa" data-r style="--d:3"><h3 class="x-qa-q"><button type="button" id="faq-q4" aria-expanded="false" aria-controls="faq-a4"><span class="n">04</span><span class="t">How will I know it actually works?</span><span class="ic" aria-hidden="true"></span></button></h3><div class="x-qa-a" id="faq-a4"><div class="x-qa-in"><p>Every build is tested on real data against honest baselines, and we agree the number that counts as success before I start. If something does not work, I tell you plainly. It is a habit from my research: I once showed that a reported accuracy of about 99% came from target leakage, and I check for that kind of mistake on every project.</p></div></div></div>
+<div class="card gl x-qa" data-r style="--d:3"><h3 class="x-qa-q"><button type="button" id="faq-q5" aria-expanded="false" aria-controls="faq-a5"><span class="n">05</span><span class="t">Which time zone do you work in, and how do we talk?</span><span class="ic" aria-hidden="true"></span></button></h3><div class="x-qa-a" id="faq-a5"><div class="x-qa-in"><p>I work from India (IST) with clients worldwide. Email or message me any time and I reply within the day. Calls are Monday to Saturday before 9 AM or after 7 PM IST, and any time on Sunday. Updates come in plain language at every milestone, in English, Hindi or Odia.</p></div></div></div>
+<div class="card gl x-qa" data-r style="--d:3"><h3 class="x-qa-q"><button type="button" id="faq-q6" aria-expanded="false" aria-controls="faq-a6"><span class="n">06</span><span class="t">How do you charge?</span><span class="ic" aria-hidden="true"></span></button></h3><div class="x-qa-a" id="faq-a6"><div class="x-qa-in"><p>Project-based with a fixed scope, or part-time for ongoing work. You choose the currency you want to be quoted in, and you get a clear estimate before anything starts, so there are no surprises later.</p></div></div></div>
+<div class="card gl x-qa" data-r style="--d:3"><h3 class="x-qa-q"><button type="button" id="faq-q7" aria-expanded="false" aria-controls="faq-a7"><span class="n">07</span><span class="t">What work do you not take on?</span><span class="ic" aria-hidden="true"></span></button></h3><div class="x-qa-a" id="faq-a7"><div class="x-qa-in"><p>Three things: promising an accuracy number before anyone has seen the data, teaching, tutoring or content-creation work, and roles that need someone on site. Everything else on this page I am happy to talk through, including small jobs.</p></div></div></div>
+<div class="card gl x-qa" data-r style="--d:3"><h3 class="x-qa-q"><button type="button" id="faq-q8" aria-expanded="false" aria-controls="faq-a8"><span class="n">08</span><span class="t">What happens to my data?</span><span class="ic" aria-hidden="true"></span></button></h3><div class="x-qa-a" id="faq-a8"><div class="x-qa-in"><p>The details you send through the form are used only to reply to your enquiry. For project work I ask only for the data the job needs, and I can work inside your own environment under your access rules. If you need an NDA first, say so in your brief and we will settle it before you share anything sensitive.</p></div></div></div>
 </div>
 </div>
 </div></section>
@@ -3166,7 +3166,7 @@ sel.d=new Date(Date.UTC(ty,tm,td));draw();times();
     var el = $('pre'), n = $('pre-n');
     if (!el || !H.classList.contains('pre-on')) { ready(); return; }
     var seen = false; try { seen = !!sessionStorage.getItem('pb8'); sessionStorage.setItem('pb8', '1'); } catch (e) {}
-    var t0 = performance.now(), dur = seen ? 800 : 1900, loaded = D.readyState === 'complete', fin = false, shown = 0;
+    var t0 = performance.now(), dur = seen ? 500 : 1300, loaded = D.readyState === 'complete', fin = false, shown = 0;
     W.addEventListener('load', function () { loaded = true; });
     function finish() {
       if (fin) return; fin = true; el.classList.add('go'); H.classList.remove('pre-on'); H.classList.add('ready-soon');
