@@ -266,10 +266,14 @@
     state.hidden = true; state.innerHTML = '';
     form.classList.remove('sending');
     form.querySelectorAll('.field').forEach(function (f) { f.classList.remove('bad'); });
+    /* Bring back an unsent draft (only the form's own fields, only text, never over what is already typed); a service picked on the page wins. */
+    var d = null;
+    try { d = JSON.parse(localStorage.getItem(DRAFT) || 'null'); } catch (e) {}
+    if (d && typeof d === 'object') FIELDS.map(function (f) { return f[0]; }).concat('details').forEach(function (k) {
+      var el = form.elements[k];
+      if (el && typeof d[k] === 'string' && !el.value) el.value = d[k];
+    });
     if (service) form.elements.service.value = service;
-    else {
-      try { var d = JSON.parse(localStorage.getItem(DRAFT) || 'null'); if (d) Object.keys(d).forEach(function (k) { if (form.elements[k] && !form.elements[k].value) form.elements[k].value = d[k]; }); } catch (e) {}
-    }
     if (typeof dlg.showModal === 'function') dlg.showModal();
     else window.location.href = 'mailto:' + EMAIL;
     setTimeout(function () { var f = form.elements[form.elements.name.value ? 'service' : 'name']; if (f && f.focus) f.focus(); }, 60);
@@ -280,6 +284,17 @@
   dlg.querySelector('.x').addEventListener('click', function () { dlg.close(); });
   dlg.addEventListener('click', function (e) { if (e.target === dlg) dlg.close(); });
   dlg.addEventListener('close', function () { if (lastFocus && lastFocus.focus) lastFocus.focus(); });
+
+  /* Keep what the visitor has typed, so a reload or a tab that was put to sleep never loses their brief. Stays on this device. */
+  var draftTimer = null;
+  form.addEventListener('input', function () {
+    clearTimeout(draftTimer);
+    draftTimer = setTimeout(function () {
+      var d = currentData(), any = false;
+      Object.keys(d).forEach(function (k) { if (d[k]) any = true; });
+      if (any) saveDraft(d); else clearDraft();
+    }, 400);
+  });
 
   function validate() {
     var ok = true;
@@ -296,11 +311,13 @@
 
   form.addEventListener('submit', function (e) {
     e.preventDefault();
+    if (form.classList.contains('sending')) return;
     if (form.elements._honey.value) return;
     if (!validate()) { var bad = form.querySelector('.field.bad input, .field.bad select, .field.bad textarea'); if (bad) bad.focus(); return; }
     var data = {};
     FIELDS.forEach(function (f) { data[f[0]] = (form.elements[f[0]].value || '').trim(); });
     data.details = form.elements.details.value.trim();
+    clearTimeout(draftTimer);
     saveDraft(data);
     form.classList.add('sending');
     setState('', 'Sending your brief…');
@@ -323,7 +340,7 @@
       clearTimeout(to); form.classList.remove('sending');
       if (j && (j.success === true || j.success === 'true')) {
         setState('ok', '<strong>Thank you, ' + esc(data.name) + '.</strong> Your brief is with me. I will reply to ' + esc(data.email) + ' personally.');
-        form.reset(); clearDraft();
+        form.reset(); clearTimeout(draftTimer); clearDraft();
       } else { fallback(); }
     }).catch(function () { clearTimeout(to); fallback(); });
   });
