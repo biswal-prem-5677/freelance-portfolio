@@ -159,7 +159,8 @@
     for (var i = 0; i < secs.length; i++) if (secs[i].top <= yc) cur = secs[i].id;
     if (cur !== curSec) {
       curSec = cur; var any = null;
-      links.forEach(function (a) { var on = a.getAttribute('href') === '#' + cur || (a.dataset.g && a.dataset.g.split(',').indexOf(cur) > -1); a.classList.toggle('on', on); if (on) any = a; });
+      /* `on` must be a real boolean: classList.toggle(name, undefined) flips the class instead of setting it (the Process link has no data-g group). */
+      links.forEach(function (a) { var on = a.getAttribute('href') === '#' + cur || !!(a.dataset.g && a.dataset.g.split(',').indexOf(cur) > -1); a.classList.toggle('on', on); if (on) any = a; });
       movePill(any); H.setAttribute('data-sec', cur);
     }
   }
@@ -177,7 +178,8 @@
   function updateRail() {
     if (!rail) return;
     var alt = Math.round(PB.sp * 8848); if (alt !== altShown && altEl) { altShown = alt; altEl.textContent = alt.toLocaleString('en-US'); }
-    for (var i = 0; i < railA.length; i++) railA[i].a.classList.toggle('on', railA[i].el.id === curSec);
+    var rc = curSec === 'why' ? 'services' : curSec; /* "Why me" has no dot of its own, so it keeps the Services dot lit */
+    for (var i = 0; i < railA.length; i++) railA[i].a.classList.toggle('on', railA[i].el.id === rc);
   }
 
   /* ---------- clock ---------- */

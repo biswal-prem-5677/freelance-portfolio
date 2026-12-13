@@ -1,0 +1,5 @@
+# index.html is built from source/ by source/build8.py, and fonts.css is embedded font data.
+# Marking both as generated keeps them out of GitHub's language bar and collapses them in diffs.
+/index.html linguist-generated=true
+/source/src/fonts.css linguist-generated=true
+*.jpg binary

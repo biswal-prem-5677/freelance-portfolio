@@ -75,7 +75,8 @@ html.scrolled .x-rail{opacity:1;transform:translate(0,-50%);pointer-events:auto}
 .x-rail a:hover span,.x-rail a:focus-visible span{opacity:1;transform:translate(0,-50%)}
 .x-rail-me{position:absolute;right:7px;top:calc(var(--sp,0)*100%);width:17px;height:17px;margin-top:-8px;pointer-events:none}
 .x-rail-me::before{content:"";position:absolute;inset:3px;transform:rotate(45deg);background:linear-gradient(135deg,var(--cream),var(--hot));box-shadow:0 0 16px var(--hot),0 0 36px rgba(var(--glow),.7)}
-.x-alt{position:absolute;right:-6px;bottom:-40px;text-align:right;font:500 .64rem var(--font-mono);letter-spacing:.12em;color:var(--muted);white-space:nowrap}
+/* The altitude readout runs vertically under the rail so it stays inside the right margin: it never overlaps page content or blocks a click. */
+.x-alt{position:absolute;right:9px;top:calc(100% + 16px);writing-mode:vertical-rl;transform:rotate(180deg);text-align:left;font:500 .64rem var(--font-mono);letter-spacing:.12em;color:var(--muted);white-space:nowrap;pointer-events:none;user-select:none;-webkit-user-select:none}
 .x-alt b{color:var(--cream);font-weight:500;font-variant-numeric:tabular-nums}
 
 /* custom cursor (fine pointers only; JS adds .has-cur) */
